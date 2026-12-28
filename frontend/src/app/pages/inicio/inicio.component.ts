@@ -18,7 +18,12 @@ import { ImagenProductoComponent } from '../../shared/imagen-producto/imagen-pro
 
 @Component({
   selector: 'app-inicio',
-  imports: [RouterLink, BuscadorComponent, FooterComponent, ImagenProductoComponent],
+  imports: [
+    RouterLink,
+    BuscadorComponent,
+    FooterComponent,
+    ImagenProductoComponent,
+  ],
   templateUrl: './inicio.component.html',
 })
 export class InicioComponent {
@@ -34,7 +39,8 @@ export class InicioComponent {
   protected readonly anteriorDeshabilitado = signal(true);
   protected readonly siguienteDeshabilitado = signal(true);
 
-  private readonly carrusel = viewChild.required<ElementRef<HTMLElement>>('carrusel');
+  private readonly carrusel =
+    viewChild.required<ElementRef<HTMLElement>>('carrusel');
   private readonly api = inject(ApiService);
   private readonly injector = inject(Injector);
 
@@ -65,11 +71,17 @@ export class InicioComponent {
     this.api.masVendidos().subscribe({
       next: ({ productos }) => {
         this.masVendidos.set(productos);
-        this.estado.set(productos.length ? '' : 'No hay productos seleccionados disponibles.');
-        afterNextRender(() => this.actualizarBotones(), { injector: this.injector });
+        this.estado.set(
+          productos.length ? '' : 'No hay productos seleccionados disponibles.'
+        );
+        afterNextRender(() => this.actualizarBotones(), {
+          injector: this.injector,
+        });
       },
       error: () => {
-        this.estado.set('No se pudieron cargar los productos. Intenta de nuevo.');
+        this.estado.set(
+          'No se pudieron cargar los productos. Intenta de nuevo.'
+        );
         this.mostrarReintentar.set(true);
       },
     });
@@ -77,7 +89,9 @@ export class InicioComponent {
 
   protected mover(direccion: number): void {
     const track = this.carrusel().nativeElement;
-    const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducirMovimiento = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
     track.scrollBy({
       left: direccion * track.clientWidth,
       behavior: reducirMovimiento ? 'instant' : 'smooth',
@@ -87,6 +101,8 @@ export class InicioComponent {
   protected actualizarBotones(): void {
     const track = this.carrusel().nativeElement;
     this.anteriorDeshabilitado.set(track.scrollLeft <= 2);
-    this.siguienteDeshabilitado.set(track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
+    this.siguienteDeshabilitado.set(
+      track.scrollLeft + track.clientWidth >= track.scrollWidth - 2
+    );
   }
 }

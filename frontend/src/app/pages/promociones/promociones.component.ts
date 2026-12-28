@@ -32,8 +32,8 @@ interface GrupoVisible extends GrupoPromocion {
     <main class="promotions-page">
       <header class="promotions-intro">
         <span class="hero-badge">Materiales JyG</span>
-        <h1><span class="promotions-title-lead">Los favoritos del mes</span><br><span class="promotions-title-highlight">¡10% de descuento!</span></h1>
-        <p>Los mejores precios y promociones para renovar tu hogar, válidas durante noviembre de 2026. Precios en MXN.</p>
+        <h1><span class="promotions-title-lead">Los favoritos del mes</span><br><span class="promotions-title-highlight">¡Hasta 20% de descuento!</span></h1>
+        <p>Los mejores precios y promociones para renovar tu hogar, válidas durante diciembre de 2026. Precios en MXN.</p>
         <p>Los descuentos se calculan sobre el precio de lista de los productos.</p>
       </header>
 

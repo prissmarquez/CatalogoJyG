@@ -38,15 +38,20 @@ export interface GrupoPromocion {
 export class ApiService {
   private readonly http = inject(HttpClient);
 
-  productosDeLinea(linea: string): Observable<{ productos?: Producto[] } | Producto[]> {
+  productosDeLinea(
+    linea: string
+  ): Observable<{ productos?: Producto[] } | Producto[]> {
     return this.http.get<{ productos?: Producto[] } | Producto[]>(
-      `/api/productos/${encodeURIComponent(linea)}`,
+      `/api/productos/${encodeURIComponent(linea)}`
     );
   }
 
   producto(clave: string, linea?: string | null): Observable<Producto> {
     const params = linea ? new HttpParams().set('linea', linea) : undefined;
-    return this.http.get<Producto>(`/api/producto/${encodeURIComponent(clave)}`, { params });
+    return this.http.get<Producto>(
+      `/api/producto/${encodeURIComponent(clave)}`,
+      { params }
+    );
   }
 
   buscar(texto: string): Observable<ResultadoBusqueda[]> {

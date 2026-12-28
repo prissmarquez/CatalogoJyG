@@ -11,8 +11,8 @@ export class HistorialService {
   private navegaciones = 0;
 
   constructor() {
-    inject(Router).events
-      .pipe(filter(evento => evento instanceof NavigationEnd))
+    inject(Router)
+      .events.pipe(filter((evento) => evento instanceof NavigationEnd))
       .subscribe(() => this.navegaciones++);
   }
 
